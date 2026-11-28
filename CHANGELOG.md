@@ -8,7 +8,12 @@
 > - **本地仓库 `releases/` 目录：只保留最新版本安装包** —— 旧版安装包不在仓库内累积，避免体积膨胀。
 > - 本文件的变更记录永久保留。
 >
-> 当前最新：**v0.0.2.86** → `releases/v0.0.2.86/galaxylink-toolkit-nohud-v0.0.2.86-beta-debug.apk`
+> 当前最新：**v0.0.2.87** → `releases/v0.0.2.87/galaxylink-toolkit-nohud-v0.0.2.87-beta-debug.apk`
+
+## v0.0.2.87 (beta)
+
+- **新增「拉取线上壁纸」功能**：配置同步面板新增「拉取壁纸」按钮，调服务端 `GET /api/user/wallpaper` 取当前生效壁纸（isCurrent 项）的签名 URL，强制下载并注入双屏；区别于「下拉配置」的全量同步，一键即时生效。兼容 isCurrent 布尔/数字、id=0 恢复默认、无当前提示、401 引导重登。
+- 新增 12 个纯 JVM 解析单测，共 665 单测全绿、编译通过、打包校验闸门通过。
 
 ## v0.0.2.86 (beta)
 
