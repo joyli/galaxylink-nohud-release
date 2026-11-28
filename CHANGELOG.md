@@ -8,7 +8,14 @@
 > - **本地仓库 `releases/` 目录：只保留最新版本安装包** —— 旧版安装包不在仓库内累积，避免体积膨胀。
 > - 本文件的变更记录永久保留。
 >
-> 当前最新：**v0.0.2.85** → `releases/v0.0.2.85/galaxylink-toolkit-nohud-v0.0.2.85-beta-debug.apk`
+> 当前最新：**v0.0.2.86** → `releases/v0.0.2.86/galaxylink-toolkit-nohud-v0.0.2.86-beta-debug.apk`
+
+## v0.0.2.86 (beta)
+
+- **车机真机验证 v0.0.2.85 真路径跑通**：OneOS ThemeService 可绑定、`transact(10) dressStaticWallpaper(2) handled=true`、4 个约定文件写入成功，实车主屏/副屏壁纸均换成测试图。「约定目录可写」「Binder 不校验三方 UID」两个风险点实证排除。
+- **修复探针判据假阳性**：壁纸本就是测试图残留时不再误报绿色 OK，新增 conclusive 确定性判定，残留场景显示「未判定」。
+- **调试页新增「恢复系统默认壁纸」按钮**：删约定文件 + 调 `applyStaticWallpaper()` 真正换回 OEM 壁纸 + 广播兜底，一键从测试图还原双屏。
+- 653 单测全绿、编译通过、打包校验闸门通过。
 
 ## v0.0.2.85 (beta)
 
