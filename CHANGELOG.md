@@ -8,7 +8,11 @@
 > - **本地仓库 `releases/` 目录：只保留最新版本安装包** —— 旧版安装包不在仓库内累积，避免体积膨胀。
 > - 本文件的变更记录永久保留。
 >
-> 当前最新：**v0.0.2.88** → `releases/v0.0.2.88/galaxylink-toolkit-nohud-v0.0.2.88-beta-debug.apk`
+> 当前最新：**v0.0.2.89** → `releases/v0.0.2.89/galaxylink-toolkit-nohud-v0.0.2.89-beta-debug.apk`
+
+## v0.0.2.89 (beta)
+
+- **修复「上传配置」hash 不匹配**：v0.0.2.88 实机日志发现手动上传连续失败、服务端返回 `hash 不匹配`。根因是带目录载荷用 `JSONObject` 重建时重排了 `v` 段键顺序，使 payload 中 `v` 字节与 `X-Settings-Hash` 不符。改为字符串拼接、`v` 段直接填原始有序串，与 hash 同源；新增截取 `v` 重算 SHA-256 的契约回归单测。685 单测全绿、编译通过、打包校验通过。
 
 ## v0.0.2.88 (beta)
 
