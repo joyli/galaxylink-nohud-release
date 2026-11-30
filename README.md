@@ -33,7 +33,8 @@
 
 | 版本 | 渠道 | 最低系统 | 说明 |
 | --- | --- | --- | --- |
-| **v0.0.2.87（最新）** | beta | Android 9 (API 28) | 新增「拉取线上壁纸」：配置同步面板一键拉取网页端设为壁纸的线上壁纸并强制注入双屏（走 `/api/user/wallpaper`，区别于全量下拉同步）。665 单测全绿、打包校验通过 |
+| **v0.0.2.88（最新）** | beta | Android 9 (API 28) | 壁纸支持主副屏分别设置（服务端 v3.0.59 用户页双槽）：副屏独立键 + fallback 沿用主屏 + 旧键兜底；`wallpaper_remote_version` 版本化上屏判定、按屏指纹去重；主屏 Csd / 副屏 Psd 分屏注入 OneOS 真路径，上屏后回报 `/api/wallpaper/applied`；拉取按钮解析 `data.screens` 两屏。684 单测全绿、打包校验通过 |
+| v0.0.2.87 | beta | Android 9 (API 28) | 新增「拉取线上壁纸」：配置同步面板一键拉取网页端设为壁纸的线上壁纸并强制注入双屏（走 `/api/user/wallpaper`，区别于全量下拉同步）。665 单测全绿、打包校验通过 |
 | v0.0.2.86 | beta | Android 9 (API 28) | 车机真机验证真路径跑通（Binder handled + 双屏换图实证）；修复探针判据假阳性（测试图残留不再误报生效）；调试页新增「恢复系统默认壁纸」按钮一键从测试图还原。653 单测全绿、打包校验通过 |
 | v0.0.2.85 | beta | Android 9 (API 28) | 车机壁纸注入切换为逆向实证真路径：写 OneOS `app_saved_*` 约定图 + `IThemeService.transact(10)` 调 `dressStaticWallpaper(2)` 双屏（标准 setBitmap 车机无效）；手机端无 OneOS 服务自动降级。探针新增真路径验证。653 单测全绿、打包校验通过 |
 | v0.0.2.84 | beta | Android 9 (API 28) | 修复壁纸探针判据：改用像素采样自动判定是否真的换成测试图（旧 wall_type 只读类型、永远 FAIL），不再靠肉眼；车机真机日志确认标准 setBitmap / OneOS / 广播均调用成功。646 单测全绿、打包校验通过 |

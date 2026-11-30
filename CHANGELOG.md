@@ -8,7 +8,14 @@
 > - **本地仓库 `releases/` 目录：只保留最新版本安装包** —— 旧版安装包不在仓库内累积，避免体积膨胀。
 > - 本文件的变更记录永久保留。
 >
-> 当前最新：**v0.0.2.87** → `releases/v0.0.2.87/galaxylink-toolkit-nohud-v0.0.2.87-beta-debug.apk`
+> 当前最新：**v0.0.2.88** → `releases/v0.0.2.88/galaxylink-toolkit-nohud-v0.0.2.88-beta-debug.apk`
+
+## v0.0.2.88 (beta)
+
+- **壁纸支持主副屏分别设置（服务端 v3.0.59 用户页双槽）**：新增副屏壁纸键 `user_wallpaper_psd_id/url`，副屏未单独设置时自动 fallback 沿用主屏；主屏旧键 `wallpaper_remote_url` 兜底（source=legacy）。
+- **版本化上屏**：`wallpaper_remote_version` 单调递增作为重上屏唯一依据；按屏指纹（主屏 sha256 / 副屏 id|url）判变化，缓存命中不重复下载。
+- **分屏注入**：主屏 Csd、副屏 Psd 分别注入 OneOS 真路径，fallback 复用主屏字节；上屏后 `POST /api/wallpaper/applied` 回报结果，网络失败静默。
+- **拉取按钮升级**：解析 `data.screens` 权威结构两屏，兼容老 `isCurrent` 单值。684 单测全绿、打包校验通过。
 
 ## v0.0.2.87 (beta)
 
