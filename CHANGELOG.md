@@ -8,7 +8,14 @@
 > - **本地仓库 `releases/` 目录：只保留最新版本安装包** —— 旧版安装包不在仓库内累积，避免体积膨胀。
 > - 本文件的变更记录永久保留。
 >
-> 当前最新：**v0.0.2.93** → `releases/v0.0.2.93/galaxylink-toolkit-nohud-v0.0.2.93-beta-debug.apk`
+> 当前最新：**v0.0.2.94** → `releases/v0.0.2.94/galaxylink-toolkit-nohud-v0.0.2.94-beta-debug.apk`
+
+## v0.0.2.94 (beta)
+
+- **修复壁纸「处理了却静默跳过、永不重上屏」**：20261206 日志显示车机壁纸已被 restoreDefault 改动，但同步控制器 `处理壁纸` 后无任何下载/注入日志、版本却已推进。根因是 `applyStateLocked` 调 `resolveScreen` 未传 force，APP 记着旧指纹+缓存存在 → `shouldDownload` 返回 false 静默跳过（该分支零日志）且推进版本，壁纸再也不会重上屏。
+- **force 穿透指纹判定**：拉取按钮/主动下发的 force 透传到 resolveScreen，「指纹未变但缓存存在」时强制读缓存字节重新上屏（不依赖可能过期的签名 URL），车机壁纸被恢复默认后主动拉取即可恢复；缓存损坏则降级重新下载。非 force 场景行为不变。
+- **补齐两条静默分支日志**：指纹未变跳过、壁纸未变化跳过均补 INFO（附指纹/缓存/force 状态）。
+- 新增 `shouldForceReapplyFromCache` 纯函数并补单测（含根因回归）；全量单测全绿、编译通过、打包闸门通过。
 
 ## v0.0.2.93 (beta)
 
