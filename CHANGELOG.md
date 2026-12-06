@@ -8,7 +8,14 @@
 > - **本地仓库 `releases/` 目录：只保留最新版本安装包** —— 旧版安装包不在仓库内累积，避免体积膨胀。
 > - 本文件的变更记录永久保留。
 >
-> 当前最新：**v0.0.2.94** → `releases/v0.0.2.94/galaxylink-toolkit-nohud-v0.0.2.94-beta-debug.apk`
+> 当前最新：**v0.0.2.95** → `releases/v0.0.2.95/galaxylink-toolkit-nohud-v0.0.2.95-beta-debug.apk`
+
+## v0.0.2.95 (beta)
+
+- **修复「主屏显示成副屏蓝色图、服务端火焰图永不下载」**：20261206 日志显示两屏强制复用缓存 bytes 完全相同（=副屏蓝色图大小），主屏被注入副屏的蓝色图，服务端火焰图从未下载。
+- **根因是旧 sha256 污染主屏指纹**：`WallpaperStateParser.parse` 无条件把 legacy 键残留 sha 填进主屏 sha256，指纹优先用 sha → 被钉死成旧值、与火焰图 url 脱钩 → 指纹判定「未变」→ 永不下载、force 复用陈旧缓存。副屏走新键 id|url 不受影响。
+- **修复**：仅 legacy 兜底场景用旧 sha；own 场景 sha256 留空、指纹走 id|url，主屏换图即触发下载。改后首次同步重新下载火焰图并正确上屏。
+- 补单测（own 不被旧 sha 污染、换 url 触发 key 变化、legacy 仍用旧 sha）；全量单测全绿、打包校验通过。
 
 ## v0.0.2.94 (beta)
 
